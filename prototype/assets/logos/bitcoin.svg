@@ -1,0 +1,13 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bitcoinFill" x1="22" y1="18" x2="104" y2="110" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD27A"/>
+      <stop offset="1" stop-color="#F7931A"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="54" fill="url(#bitcoinFill)"/>
+  <circle cx="64" cy="64" r="54" stroke="white" stroke-opacity="0.22" stroke-width="2"/>
+  <path d="M52 35V93" stroke="white" stroke-width="6" stroke-linecap="round"/>
+  <path d="M74 35V93" stroke="white" stroke-width="6" stroke-linecap="round"/>
+  <path d="M47 43H70C79 43 84 47 84 55C84 61 80 65 73 67C82 69 87 74 87 82C87 91 80 96 68 96H47V43ZM60 54V63H69C73 63 76 61 76 58C76 55 73 54 69 54H60ZM60 73V85H70C76 85 79 83 79 79C79 75 76 73 70 73H60Z" fill="white"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cryptoFill" x1="26" y1="24" x2="98" y2="104" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F9B24E"/>
+      <stop offset="1" stop-color="#7C5CFF"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="96" height="96" rx="28" fill="#121620"/>
+  <rect x="16" y="16" width="96" height="96" rx="28" stroke="white" stroke-opacity="0.14" stroke-width="2"/>
+  <path d="M64 29L91 45V77L64 93L37 77V45L64 29Z" stroke="url(#cryptoFill)" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="64" cy="61" r="8" fill="url(#cryptoFill)"/>
+  <circle cx="48" cy="73" r="6" fill="#17F2C2"/>
+  <circle cx="80" cy="49" r="6" fill="#FFB84D"/>
+  <path d="M64 61L48 73" stroke="white" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round"/>
+  <path d="M64 61L80 49" stroke="white" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round"/>
+</svg>

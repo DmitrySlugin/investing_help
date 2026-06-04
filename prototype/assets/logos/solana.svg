@@ -1,0 +1,14 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="solBar" x1="28" y1="30" x2="100" y2="92" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17F2C2"/>
+      <stop offset="0.55" stop-color="#58C3FF"/>
+      <stop offset="1" stop-color="#B04CFF"/>
+    </linearGradient>
+  </defs>
+  <rect x="12" y="12" width="104" height="104" rx="28" fill="#0D1018"/>
+  <rect x="12" y="12" width="104" height="104" rx="28" stroke="white" stroke-opacity="0.14" stroke-width="2"/>
+  <path d="M35 37C35 33.6863 37.6863 31 41 31H94L83 43H35V37Z" fill="url(#solBar)"/>
+  <path d="M35 61C35 57.6863 37.6863 55 41 55H94L83 67H35V61Z" fill="url(#solBar)"/>
+  <path d="M35 85C35 81.6863 37.6863 79 41 79H94L83 91H35V85Z" fill="url(#solBar)"/>
+</svg>

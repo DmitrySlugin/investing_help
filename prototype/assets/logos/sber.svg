@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="sberArc" x1="44" y1="44" x2="212" y2="212" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#25D366"/>
+      <stop offset="0.52" stop-color="#66D17A"/>
+      <stop offset="1" stop-color="#A8C93A"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="78" stroke="url(#sberArc)" stroke-width="26" stroke-linecap="round" stroke-dasharray="380 92" transform="rotate(-34 128 128)"/>
+  <path d="M92 127.5l24 24L170 103" stroke="url(#sberArc)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

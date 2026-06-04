@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="ofzCard" x1="36" y1="34" x2="220" y2="222" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#122030"/>
+      <stop offset="1" stop-color="#0B1520"/>
+    </linearGradient>
+    <linearGradient id="ofzGold" x1="72" y1="72" x2="188" y2="190" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE596"/>
+      <stop offset="1" stop-color="#D8A628"/>
+    </linearGradient>
+  </defs>
+  <rect x="24" y="24" width="208" height="208" rx="56" fill="url(#ofzCard)"/>
+  <rect x="24" y="24" width="208" height="208" rx="56" stroke="white" stroke-opacity=".12" stroke-width="4"/>
+  <rect x="46" y="62" width="164" height="132" rx="34" fill="#0F1A28"/>
+  <rect x="46" y="62" width="164" height="132" rx="34" stroke="url(#ofzGold)" stroke-opacity=".42" stroke-width="4"/>
+  <path d="M66 88H190" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+  <path d="M66 112H190" stroke="#2F80ED" stroke-width="12" stroke-linecap="round"/>
+  <path d="M66 136H190" stroke="#E94235" stroke-width="12" stroke-linecap="round"/>
+  <rect x="72" y="152" width="112" height="24" rx="12" fill="url(#ofzGold)"/>
+  <text
+    x="128"
+    y="170"
+    text-anchor="middle"
+    font-family="Arial, sans-serif"
+    font-size="34"
+    font-weight="800"
+    fill="#0E1622"
+  >&#1054;&#1060;&#1047;</text>
+</svg>

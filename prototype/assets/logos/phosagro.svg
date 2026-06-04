@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="ФосАгро">
+  <defs>
+    <linearGradient id="phosagro-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f7f73" />
+      <stop offset="100%" stop-color="#18b39d" />
+    </linearGradient>
+    <linearGradient id="phosagro-leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dbfff3" />
+      <stop offset="100%" stop-color="#9cf5d1" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#phosagro-bg)" />
+  <circle cx="42" cy="34" r="24" fill="rgba(255,255,255,0.12)" />
+  <path
+    d="M71 22c16 4 27 16 29 32 2 18-8 33-28 47-12-15-17-31-14-47 3-14 8-24 13-32Z"
+    fill="url(#phosagro-leaf)"
+  />
+  <path
+    d="M78 36c3 17 0 31-9 43"
+    fill="none"
+    stroke="#0f7f73"
+    stroke-linecap="round"
+    stroke-width="4"
+  />
+  <path
+    d="M27 90h28c9 0 16-7 16-16V58H47c-11 0-20 9-20 20v12Z"
+    fill="rgba(255,255,255,0.9)"
+  />
+  <path
+    d="M41 70h18"
+    fill="none"
+    stroke="#0f7f73"
+    stroke-linecap="round"
+    stroke-width="4"
+  />
+  <path
+    d="M41 82h12"
+    fill="none"
+    stroke="#0f7f73"
+    stroke-linecap="round"
+    stroke-width="4"
+  />
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="fundGlow" x1="46" y1="40" x2="208" y2="212" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6BE4AE"/>
+      <stop offset="1" stop-color="#D9FF6E"/>
+    </linearGradient>
+  </defs>
+  <rect x="24" y="24" width="208" height="208" rx="56" fill="#111B24"/>
+  <rect x="24" y="24" width="208" height="208" rx="56" stroke="white" stroke-opacity=".12" stroke-width="4"/>
+  <ellipse cx="128" cy="88" rx="54" ry="22" fill="url(#fundGlow)"/>
+  <path d="M74 88v28c0 12 24 22 54 22s54-10 54-22V88" fill="url(#fundGlow)" fill-opacity=".82"/>
+  <ellipse cx="128" cy="116" rx="54" ry="22" fill="url(#fundGlow)" fill-opacity=".88"/>
+  <path d="M74 116v28c0 12 24 22 54 22s54-10 54-22v-28" fill="url(#fundGlow)" fill-opacity=".74"/>
+  <ellipse cx="128" cy="144" rx="54" ry="22" fill="url(#fundGlow)"/>
+  <path d="M172 74l18 18-40 40-18-18" stroke="#0F1722" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M136 114l14 14" stroke="#0F1722" stroke-width="10" stroke-linecap="round"/>
+</svg>

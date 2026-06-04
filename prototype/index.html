@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Investment Tracker Prototype</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/prototype/styles.css" />
+  </head>
+  <body data-theme="light">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">SF</div>
+          <div>
+            <div class="brand-title">Snowflake Finance</div>
+            <div class="brand-subtitle">Portfolio Control Center</div>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <button class="nav-item is-active" data-screen-target="dashboard">Дашборд</button>
+          <button class="nav-item" data-screen-target="market">Котировки</button>
+          <button class="nav-item" data-screen-target="portfolios">Портфели</button>
+          <button class="nav-item" data-screen-target="trades">Сделки</button>
+          <button class="nav-item" data-screen-target="income">Дивиденды и купоны</button>
+          <button class="nav-item">События компаний</button>
+          <button class="nav-item">Размещения облигаций</button>
+          <button class="nav-item">Импорт брокера</button>
+          <button class="nav-item">Уведомления</button>
+        </nav>
+
+        <div class="sidebar-note">
+          <div class="note-title">Следующий этап</div>
+          <div class="note-text">
+            Импорт отчетов брокера, системные уведомления и Telegram-бот будут
+            подключаться поверх этой структуры.
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <section class="screen is-active" data-screen="dashboard">
+          <header class="hero">
+            <div class="hero-copy">
+              <div class="eyebrow">MVP prototype</div>
+              <h1>Учет инвестиций, выплат и событий в одном приложении</h1>
+              <p>
+                База для аналога Snowball Income: портфель, аналитика, календарь
+                купонов и дивидендов, размещения облигаций и будущие уведомления.
+              </p>
+            </div>
+
+            <div class="hero-actions">
+              <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Сменить тему">
+                <span class="theme-toggle-track">
+                  <span class="theme-toggle-option">Light</span>
+                  <span class="theme-toggle-option">Dark</span>
+                  <span class="theme-toggle-thumb"></span>
+                </span>
+              </button>
+              <button class="primary-btn">Добавить сделку</button>
+              <button class="ghost-btn">Импортировать отчет</button>
+            </div>
+          </header>
+
+          <section class="summary-grid" id="summary-grid"></section>
+
+          <section class="spotlight-grid">
+            <article class="glass-panel spotlight-card">
+              <div class="panel-kicker">Кэшфлоу</div>
+              <div class="spotlight-value">74 800 ₽</div>
+              <div class="spotlight-caption">
+                ожидаемые дивиденды и купоны в ближайшие 90 дней
+              </div>
+              <div class="spotlight-bars">
+                <span style="height: 42%"></span>
+                <span style="height: 68%"></span>
+                <span style="height: 54%"></span>
+                <span style="height: 86%"></span>
+                <span style="height: 72%"></span>
+                <span style="height: 94%"></span>
+              </div>
+            </article>
+
+            <article class="glass-panel spotlight-card">
+              <div class="panel-kicker">Фокус недели</div>
+              <div class="watchlist-list" id="watchlist-list"></div>
+            </article>
+          </section>
+
+          <section class="content-grid">
+            <div class="card card-large">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Позиции портфеля</div>
+                  <div class="card-subtitle">Текущая структура и доходность</div>
+                </div>
+              </div>
+              <div id="positions-table"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Ближайшие выплаты</div>
+                  <div class="card-subtitle">Дивиденды и купоны</div>
+                </div>
+              </div>
+              <div class="stack-list" id="payments-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">События компаний</div>
+                  <div class="card-subtitle">Отчеты и отсечки</div>
+                </div>
+              </div>
+              <div class="stack-list" id="events-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Размещения облигаций</div>
+                  <div class="card-subtitle">Новые выпуски</div>
+                </div>
+              </div>
+              <div class="stack-list" id="issues-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Уведомления</div>
+                  <div class="card-subtitle">Будущий центр оповещений</div>
+                </div>
+              </div>
+              <div class="stack-list" id="alerts-list"></div>
+            </div>
+          </section>
+        </section>
+
+        <section class="screen" data-screen="market">
+          <header class="hero hero-market">
+            <div class="hero-copy">
+              <div class="eyebrow">Market overview</div>
+              <h1>Котировки, избранное и правила алертов</h1>
+              <p>
+                Здесь можно будет следить за актуальными ценами активов, собирать
+                свои watchlists и включать уведомления по движению цены, отчетам,
+                купонам и новым выпускам облигаций.
+              </p>
+            </div>
+
+            <div class="hero-actions">
+              <button class="ghost-btn">Сканер рынка</button>
+              <button class="primary-btn">Создать алерт</button>
+            </div>
+          </header>
+
+          <section class="summary-grid" id="market-summary-grid"></section>
+
+          <section class="card market-screener">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Все активы</div>
+                <div class="card-subtitle">
+                  Фильтры и сортировки в логике брокерского market screener
+                </div>
+              </div>
+            </div>
+
+            <div class="filter-toolbar">
+              <div class="filter-group" id="type-filter-group"></div>
+              <div class="filter-group" id="country-filter-group"></div>
+            </div>
+
+            <div class="preset-toolbar">
+              <div class="preset-group" id="preset-filter-group"></div>
+              <div class="preset-group" id="sort-filter-group"></div>
+            </div>
+
+            <div class="market-tools">
+              <label class="search-box">
+                <span class="search-label">Поиск</span>
+                <input id="market-search" type="search" placeholder="Тикер или название актива" />
+              </label>
+              <div class="market-status">
+                <div class="market-updated" id="market-updated">Ожидание данных…</div>
+                <button class="ghost-btn" id="show-all-button" type="button">Показать все</button>
+              </div>
+            </div>
+
+            <div class="market-hint" id="market-hint"></div>
+            <div id="quotes-table"></div>
+          </section>
+
+          <section class="market-layout market-bottom-layout">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Избранное</div>
+                  <div class="card-subtitle">Быстрый доступ к важным тикерам</div>
+                </div>
+              </div>
+              <div class="stack-list" id="favorites-list"></div>
+            </div>
+
+            <div class="market-side-column">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">Активные алерты</div>
+                    <div class="card-subtitle">Что будет триггерить уведомления</div>
+                  </div>
+                </div>
+                <div class="stack-list" id="market-alerts-list"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">Облигационный радар</div>
+                    <div class="card-subtitle">Доходность, купон и ближайшие погашения</div>
+                  </div>
+                </div>
+                <div class="stack-list" id="bond-leaders-list"></div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="screen" data-screen="portfolios">
+          <header class="hero">
+            <div class="hero-copy">
+              <div class="eyebrow">Portfolios</div>
+              <h1>Несколько портфелей, структура и отклонения от целей</h1>
+              <p>
+                Экран для сравнения портфелей между собой: стоимость, PnL,
+                будущие выплаты, кэш-буфер и подсказки по ребалансировке.
+              </p>
+            </div>
+
+            <div class="hero-actions">
+              <button class="ghost-btn" type="button">Создать портфель</button>
+              <button class="primary-btn" type="button">Добавить позицию</button>
+            </div>
+          </header>
+
+          <section class="summary-grid" id="portfolio-summary-grid"></section>
+
+          <section class="card screen-toolbar">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Выбор портфеля</div>
+                <div class="card-subtitle">Core, купонный поток и глобальный рост</div>
+              </div>
+            </div>
+            <div class="filter-group" id="portfolio-filter-group"></div>
+          </section>
+
+          <section class="market-layout screen-section">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Позиции и целевые доли</div>
+                  <div class="card-subtitle">Текущая структура выбранного портфеля</div>
+                </div>
+              </div>
+              <div id="portfolio-holdings-table"></div>
+            </div>
+
+            <div class="market-side-column">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">Список портфелей</div>
+                    <div class="card-subtitle">Быстрое переключение между стратегиями</div>
+                  </div>
+                </div>
+                <div class="stack-list" id="portfolio-list"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">Ребалансировка</div>
+                    <div class="card-subtitle">Какие позиции ушли от цели сильнее всего</div>
+                  </div>
+                </div>
+                <div class="stack-list" id="portfolio-rebalance-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="market-layout screen-section">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Структура по корзинам</div>
+                  <div class="card-subtitle">Акции, облигации, фонды и защитные слои</div>
+                </div>
+              </div>
+              <div class="allocation-list" id="portfolio-allocation-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Фокус управляющего</div>
+                  <div class="card-subtitle">Бенчмарк, стратегия и используемые счета</div>
+                </div>
+              </div>
+              <div class="stack-list" id="portfolio-focus-list"></div>
+            </div>
+          </section>
+        </section>
+
+        <section class="screen" data-screen="trades">
+          <header class="hero">
+            <div class="hero-copy">
+              <div class="eyebrow">Transactions</div>
+              <h1>Лента операций с фильтрами по портфелям и типам</h1>
+              <p>
+                Здесь собраны покупки, продажи, дивиденды, купоны, комиссии и
+                пополнения. Это уже близко к базовой модели данных из MVP.
+              </p>
+            </div>
+
+            <div class="hero-actions">
+              <button class="ghost-btn" type="button">Импорт CSV/XLSX</button>
+              <button class="primary-btn" type="button">Добавить сделку</button>
+            </div>
+          </header>
+
+          <section class="summary-grid" id="trades-summary-grid"></section>
+
+          <section class="card screen-toolbar">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Фильтры операций</div>
+                <div class="card-subtitle">Портфель, тип операции и источник</div>
+              </div>
+            </div>
+            <div class="filter-toolbar compact-toolbar">
+              <div class="filter-group" id="trades-portfolio-filter"></div>
+              <div class="filter-group" id="trades-type-filter"></div>
+            </div>
+          </section>
+
+          <section class="card screen-section">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Журнал сделок</div>
+                <div class="card-subtitle">Подходит как база для будущего импорта брокерских отчетов</div>
+              </div>
+            </div>
+            <div id="trades-table"></div>
+          </section>
+
+          <section class="market-layout screen-section">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Лента cash-flow</div>
+                  <div class="card-subtitle">Выплаты, купоны и пополнения</div>
+                </div>
+              </div>
+              <div class="stack-list" id="trades-cashflow-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Качество учета</div>
+                  <div class="card-subtitle">Что пришло из импорта, а что заведено вручную</div>
+                </div>
+              </div>
+              <div class="stack-list" id="trades-source-list"></div>
+            </div>
+          </section>
+        </section>
+
+        <section class="screen" data-screen="income">
+          <header class="hero">
+            <div class="hero-copy">
+              <div class="eyebrow">Income Calendar</div>
+              <h1>Дивиденды и купоны с календарем и денежным потоком</h1>
+              <p>
+                Экран будущих и уже полученных выплат: можно быстро понять,
+                сколько денег придет в ближайший месяц, квартал и год.
+              </p>
+            </div>
+
+            <div class="hero-actions">
+              <button class="ghost-btn" type="button">Экспорт календаря</button>
+              <button class="primary-btn" type="button">Создать алерт</button>
+            </div>
+          </header>
+
+          <section class="summary-grid" id="income-summary-grid"></section>
+
+          <section class="card screen-toolbar">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Фильтры выплат</div>
+                <div class="card-subtitle">Портфель, тип выплаты и статус</div>
+              </div>
+            </div>
+            <div class="filter-toolbar compact-toolbar">
+              <div class="filter-group" id="income-portfolio-filter"></div>
+              <div class="filter-group" id="income-type-filter"></div>
+              <div class="filter-group" id="income-status-filter"></div>
+            </div>
+          </section>
+
+          <section class="card screen-section">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Календарь выплат</div>
+                <div class="card-subtitle">Будущие и уже полученные дивиденды и купоны</div>
+              </div>
+            </div>
+            <div id="income-table"></div>
+          </section>
+
+          <section class="market-layout screen-section">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Поток по месяцам</div>
+                  <div class="card-subtitle">Быстрый взгляд на ближайшие периоды</div>
+                </div>
+              </div>
+              <div class="cashflow-bars" id="income-monthly-bars"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Лидеры по выплатам</div>
+                  <div class="card-subtitle">Какие эмитенты формируют основной income</div>
+                </div>
+              </div>
+              <div class="stack-list" id="income-issuer-list"></div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div class="detail-modal" id="detail-modal" hidden>
+      <div class="detail-backdrop" id="detail-backdrop"></div>
+      <div class="detail-dialog">
+        <button class="detail-close" id="detail-close" type="button" aria-label="Закрыть карточку">×</button>
+        <div class="card-header">
+          <div>
+            <div class="card-title">Карточка инструмента</div>
+            <div class="card-subtitle">График, похожие активы, индексы и ключевые новости</div>
+          </div>
+        </div>
+        <div class="detail-empty" id="detail-empty">
+          Нажми на любой актив в таблице выше, и здесь откроется детальная карточка.
+        </div>
+        <div class="detail-content" id="detail-content"></div>
+      </div>
+    </div>
+
+    <script src="/prototype/app.js"></script>
+  </body>
+</html>
